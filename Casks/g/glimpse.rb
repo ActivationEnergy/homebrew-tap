@@ -1,6 +1,6 @@
 cask "glimpse" do
-  version "1.2.2"
-  sha256 "1514599f00bd47791566502753bc508cc49fe871e72d625aeb0cfb84d7207b67"
+  version "1.2.3"
+  sha256 "2593be89e0c4bcdbf5687135e323c26395e7827dc870c9b4ab5140a94539202a"
 
   url "https://github.com/ActivationEnergy/Glimpse/raw/refs/tags/v#{version}/Releases/v#{version}/Glimpse-#{version}-macOS-universal.dmg"
   name "Glimpse"
