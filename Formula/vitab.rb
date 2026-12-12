@@ -1,0 +1,69 @@
+# typed: strict
+# frozen_string_literal: true
+
+require "json"
+require "shellwords"
+
+class Vitab < Formula
+  desc "Vim-native interactive & headless TSV/CSV/GFF/VCF table explorer"
+  homepage "https://github.com/ActivationEnergy/ViTab"
+  version "0.1.0"
+  license "MIT"
+
+  on_arm do
+    url "https://github.com/ActivationEnergy/ViTab/releases/download/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
+    sha256 "88aea0f735fdafd4ef87de0e6c70268e569f9890536c220ee9aace8591277c5c"
+  end
+
+  on_intel do
+    url "https://github.com/ActivationEnergy/ViTab/releases/download/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
+    sha256 "32fed08905ee1b5c6622fdfa85774c679c42603aa6a368d0636464fab69e8073"
+  end
+
+  depends_on :macos
+
+  def install
+    bin.install "vitab"
+    bin.install_symlink "vitab" => "vitdiff"
+    bin.install_symlink "vitab" => "vitabdiff"
+    generate_completions_from_executable(bin/"vitab", "--completions")
+    doc.install "README.md", "README.zh-CN.md"
+  end
+
+  test do
+    assert_match "vitab #{version}", shell_output("#{bin}/vitab --version")
+    assert_match "USAGE:", shell_output("#{bin}/vitab --help")
+    assert_equal "vitab", (bin/"vitdiff").readlink.to_s
+    assert_equal "vitab", (bin/"vitabdiff").readlink.to_s
+    assert_match "vitdiff #{version}", shell_output("#{bin}/vitdiff --version")
+
+    (testpath/"sample.tsv").write <<~TSV
+      gene\tscore\tattributes
+      TP53\t0.95\tID=g1;Name=TP53;gbkey=mRNA
+      BRCA1\t0.40\tID=g2;Name=BRCA1;gbkey=exon
+    TSV
+
+    filtered = shell_output("#{bin}/vitab #{testpath}/sample.tsv --filter '$score > 0.5' --cut gene,score --no-tui")
+    assert_equal "gene\tscore\nTP53\t0.95\n", filtered
+
+    unpacked = shell_output("#{bin}/vitab #{testpath}/sample.tsv --unpack attributes:Name,gbkey --cut Name,gbkey --no-tui")
+    assert_equal "Name\tgbkey\nTP53\tmRNA\nBRCA1\texon\n", unpacked
+
+    before_path = testpath/"sample.tsv"
+    after_path = testpath/"changed.tsv"
+    after_path.write before_path.read.sub("0.95", "0.96")
+    before_arg = Shellwords.escape(before_path.to_s)
+    after_arg = Shellwords.escape(after_path.to_s)
+    missing_arg = Shellwords.escape((testpath/"missing.tsv").to_s)
+
+    assert_equal "", shell_output("#{bin}/vitdiff --no-tui #{before_arg} #{before_arg}")
+    args = "--no-tui --key gene #{before_arg} #{after_arg}"
+    changed = shell_output("#{bin}/vitdiff #{args}", 1)
+    diff = JSON.parse(changed)
+    assert_equal "changed", diff.fetch("kind")
+    assert_equal "0.96", diff.fetch("cells").first.fetch("comparison")
+    assert_equal changed, shell_output("#{bin}/vitab --diff #{args}", 1)
+    assert_equal changed, shell_output("#{bin}/vitabdiff #{args}", 1)
+    assert_match "vitdiff:", shell_output("#{bin}/vitdiff --no-tui #{before_arg} #{missing_arg} 2>&1", 2)
+  end
+end
