@@ -10,24 +10,43 @@ class Vitab < Formula
   version "0.2.0-rc.1"
   license "MIT"
 
-  on_arm do
-    url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
-    sha256 "aeb5afb44dbafa4e29da3a231e43281cabad2b7024b1873ba7a101163e5bd1d3"
+  on_macos do
+    on_arm do
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
+      sha256 "aeb5afb44dbafa4e29da3a231e43281cabad2b7024b1873ba7a101163e5bd1d3"
+    end
+
+    on_intel do
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
+      sha256 "397d0ef419a0205e28503cc4276caa2eb6ccb0c2a867eb1c01c098d74f21852e"
+    end
   end
 
-  on_intel do
-    url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
-    sha256 "397d0ef419a0205e28503cc4276caa2eb6ccb0c2a867eb1c01c098d74f21852e"
-  end
+  on_linux do
+    on_arm do
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/98098cb1b405e1ef5947775192135a440e703da9/vitab/v#{version}/vitab-v#{version}-linux-arm64", using: :nounzip
+      sha256 "3c2d6e29c9055658b31b011b47d2fcf95c75284d82f207996b876dd14192d8e2"
+      depends_on arch: :arm64
+    end
 
-  depends_on :macos
+    on_intel do
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/98098cb1b405e1ef5947775192135a440e703da9/vitab/v#{version}/vitab-v#{version}-linux-x86_64", using: :nounzip
+      sha256 "53d11d54f26c6fd00dbb72777ba883b13968b8510a4ce3318e5690a4ef379d2e"
+      depends_on arch: :x86_64
+    end
+  end
 
   def install
-    bin.install "vitab"
+    if OS.linux?
+      bin.install File.basename(resource.url) => "vitab"
+      (bin/"vitab").chmod 0755
+    else
+      bin.install "vitab"
+      doc.install "README.md", "README.zh-CN.md"
+    end
     bin.install_symlink "vitab" => "vitdiff"
     bin.install_symlink "vitab" => "vitabdiff"
     generate_completions_from_executable(bin/"vitab", "--completions")
-    doc.install "README.md", "README.zh-CN.md"
   end
 
   test do
