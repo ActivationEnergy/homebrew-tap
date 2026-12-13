@@ -7,17 +7,17 @@ require "shellwords"
 class Vitab < Formula
   desc "Vim-native interactive & headless TSV/CSV/GFF/VCF table explorer"
   homepage "https://github.com/ActivationEnergy/ViTab"
-  version "0.1.0"
+  version "0.2.0-rc.1"
   license "MIT"
 
   on_arm do
-    url "https://github.com/ActivationEnergy/ViTab/releases/download/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
-    sha256 "88aea0f735fdafd4ef87de0e6c70268e569f9890536c220ee9aace8591277c5c"
+    url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
+    sha256 "aeb5afb44dbafa4e29da3a231e43281cabad2b7024b1873ba7a101163e5bd1d3"
   end
 
   on_intel do
-    url "https://github.com/ActivationEnergy/ViTab/releases/download/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
-    sha256 "32fed08905ee1b5c6622fdfa85774c679c42603aa6a368d0636464fab69e8073"
+    url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
+    sha256 "397d0ef419a0205e28503cc4276caa2eb6ccb0c2a867eb1c01c098d74f21852e"
   end
 
   depends_on :macos
@@ -31,11 +31,14 @@ class Vitab < Formula
   end
 
   test do
-    assert_match "vitab #{version}", shell_output("#{bin}/vitab --version")
+    %w[vitab vitdiff vitabdiff].each do |name|
+      output = shell_output("#{bin}/#{name} --version")
+      assert_equal 1, output.lines.length
+      assert_match "#{name} #{version} ", output
+    end
     assert_match "USAGE:", shell_output("#{bin}/vitab --help")
     assert_equal "vitab", (bin/"vitdiff").readlink.to_s
     assert_equal "vitab", (bin/"vitabdiff").readlink.to_s
-    assert_match "vitdiff #{version}", shell_output("#{bin}/vitdiff --version")
 
     (testpath/"sample.tsv").write <<~TSV
       gene\tscore\tattributes
