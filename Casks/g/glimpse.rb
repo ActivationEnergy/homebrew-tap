@@ -1,12 +1,15 @@
 cask "glimpse" do
-  version "1.2.4"
-  sha256 "7abb8df7364d56239341a168517d45a43c778c2059e017de392351549f9581fe"
+  arch arm: "arm64", intel: "x86_64"
 
-  url "https://github.com/ActivationEnergy/Glimpse/raw/refs/tags/v#{version}/Releases/v#{version}/Glimpse-#{version}-macOS-universal.dmg"
+  version "1.3.0"
+  sha256 arm:   "ed48980167e976b7b086923f78a748529103f7b2de23098ca834f47eed7abdb2",
+         intel: "28c6bad3bbd192cf6d044b68cf63dc9706795769242a15a9cd4f955189829a63"
+
+  url "https://github.com/ActivationEnergy/Glimpse/raw/refs/tags/v#{version}/Releases/v#{version}/Glimpse-#{version}-macOS-#{arch}.dmg"
   name "Glimpse"
   name "一瞥"
-  desc "Chinese poetry reader with screen saver or unlock display"
-  homepage "https://activationenergy.github.io/Glimpse/"
+  desc "Chinese poetry and calligraphy reader with screen saver or unlock display"
+  homepage "https://activationenergy.github.io/apps/glimpse/"
 
   depends_on macos: :sonoma
 
@@ -21,6 +24,6 @@ cask "glimpse" do
     use “安装 / 更新屏保” in Glimpse, choose Replace if prompted, then check its
     installed version in Glimpse and preview it in macOS Screen Saver settings.
     If the preview stays blank after updating, log out and back in to reload the screen saver.
-    Full setup guide: https://activationenergy.github.io/Glimpse/#guide
+    Full setup guide: https://activationenergy.github.io/apps/glimpse/docs/getting-started/#guide
   EOS
 end
