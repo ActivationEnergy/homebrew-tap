@@ -1,0 +1,5 @@
+52a9de20246c1ae119bda626ee27734eb4382ad000a01b5680a3c410d6f5ce80  vitab-v0.2.0-linux-arm64
+7f364fac0aff2ea7c96bcf304cd69a527152c40aa7e77a4d958fea4bb2d0160b  vitab-v0.2.0-linux-x86_64
+b74f1bfbd41b203dbeca8152b68e5acca3e7dce000bf0d8119cbd0b333779a67  vitab-v0.2.0-macos-arm64.tar.gz
+0ce06e3a4656d21addf8412f75c1ad3a84d2f1c87b1466ed8832b924c74721a6  vitab-v0.2.0-macos-universal.tar.gz
+538057c2ffafbd6c44b5ccd31aa6c90fa98b876b96d56ae6924e9e1a0f701875  vitab-v0.2.0-macos-x86_64.tar.gz
