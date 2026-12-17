@@ -1,9 +1,9 @@
 cask "glimpse" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.3.0"
-  sha256 arm:   "ed48980167e976b7b086923f78a748529103f7b2de23098ca834f47eed7abdb2",
-         intel: "28c6bad3bbd192cf6d044b68cf63dc9706795769242a15a9cd4f955189829a63"
+  version "1.3.1"
+  sha256 arm:   "09f0e49ba06ab05a149c918d63159cc550e7ad683779290efc864f5452553dc0",
+         intel: "3f110b98de6e28c85d5369863d204a06489c33e7880d348bfd22555e31b610da"
 
   url "https://github.com/ActivationEnergy/Glimpse/raw/refs/tags/v#{version}/Releases/v#{version}/Glimpse-#{version}-macOS-#{arch}.dmg"
   name "Glimpse"
