@@ -7,31 +7,31 @@ require "shellwords"
 class Vitab < Formula
   desc "Vim-native interactive & headless TSV/CSV/GFF/VCF table explorer"
   homepage "https://github.com/ActivationEnergy/ViTab"
-  version "0.2.0-rc.1"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
-      sha256 "aeb5afb44dbafa4e29da3a231e43281cabad2b7024b1873ba7a101163e5bd1d3"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/8159185536b7f2c7a8824035abfc99c49b611e95/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
+      sha256 "b74f1bfbd41b203dbeca8152b68e5acca3e7dce000bf0d8119cbd0b333779a67"
     end
 
     on_intel do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/df3a9361c666a6f8182a9a4ad9f6498c999bbeec/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
-      sha256 "397d0ef419a0205e28503cc4276caa2eb6ccb0c2a867eb1c01c098d74f21852e"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/8159185536b7f2c7a8824035abfc99c49b611e95/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
+      sha256 "538057c2ffafbd6c44b5ccd31aa6c90fa98b876b96d56ae6924e9e1a0f701875"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/98098cb1b405e1ef5947775192135a440e703da9/vitab/v#{version}/vitab-v#{version}-linux-arm64", using: :nounzip
-      sha256 "3c2d6e29c9055658b31b011b47d2fcf95c75284d82f207996b876dd14192d8e2"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/8159185536b7f2c7a8824035abfc99c49b611e95/vitab/v#{version}/vitab-v#{version}-linux-arm64", using: :nounzip
+      sha256 "52a9de20246c1ae119bda626ee27734eb4382ad000a01b5680a3c410d6f5ce80"
       depends_on arch: :arm64
     end
 
     on_intel do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/98098cb1b405e1ef5947775192135a440e703da9/vitab/v#{version}/vitab-v#{version}-linux-x86_64", using: :nounzip
-      sha256 "53d11d54f26c6fd00dbb72777ba883b13968b8510a4ce3318e5690a4ef379d2e"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/8159185536b7f2c7a8824035abfc99c49b611e95/vitab/v#{version}/vitab-v#{version}-linux-x86_64", using: :nounzip
+      sha256 "7f364fac0aff2ea7c96bcf304cd69a527152c40aa7e77a4d958fea4bb2d0160b"
       depends_on arch: :x86_64
     end
   end
