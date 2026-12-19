@@ -5,33 +5,33 @@ require "json"
 require "shellwords"
 
 class Vitab < Formula
-  desc "Vim-native interactive & headless TSV/CSV/GFF/VCF table explorer"
+  desc "Vim-native interactive & headless TSV/CSV/SAM/GFF/VCF table explorer"
   homepage "https://github.com/ActivationEnergy/ViTab"
-  version "0.2.1"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/c558fcf1bb443d648dfda97e017af0ddfcbc2172/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
-      sha256 "3ce11949959457cc4bc9c9d616733f9ce05a1f953c21100fc8f2ef37e5f992ed"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/82b1ae50d8a9097acd19deccf591a73c24ac364a/vitab/v#{version}/vitab-v#{version}-macos-arm64.tar.gz"
+      sha256 "661bacbd203ca23f14872ec0a71099800662301ce91c98f3bc980c99310fe9bc"
     end
 
     on_intel do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/c558fcf1bb443d648dfda97e017af0ddfcbc2172/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
-      sha256 "20561c10867ea4d95a74530cf00dfe226b04bf3112e843a1465dfc7c178efb9e"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/82b1ae50d8a9097acd19deccf591a73c24ac364a/vitab/v#{version}/vitab-v#{version}-macos-x86_64.tar.gz"
+      sha256 "992fb6ce7860bc9e20f76431a97ec7858326f0e5f5f4027f095c2bb30db3f154"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/c558fcf1bb443d648dfda97e017af0ddfcbc2172/vitab/v#{version}/vitab-v#{version}-linux-arm64", using: :nounzip
-      sha256 "453b328d9f5f280408964a75823305579a32174268535039986a9eae80cb6c85"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/82b1ae50d8a9097acd19deccf591a73c24ac364a/vitab/v#{version}/vitab-v#{version}-linux-arm64", using: :nounzip
+      sha256 "365db5543c746dab0a6b1749b58066ea45d63bf9f005694a8fc9f4f9be3d3444"
       depends_on arch: :arm64
     end
 
     on_intel do
-      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/c558fcf1bb443d648dfda97e017af0ddfcbc2172/vitab/v#{version}/vitab-v#{version}-linux-x86_64", using: :nounzip
-      sha256 "8e9156c6c35b43ca6d1f9afad2469c09229d8be01f9c6dc3bfa764b57d04c4a1"
+      url "https://raw.githubusercontent.com/ActivationEnergy/homebrew-tap/82b1ae50d8a9097acd19deccf591a73c24ac364a/vitab/v#{version}/vitab-v#{version}-linux-x86_64", using: :nounzip
+      sha256 "57a65ebd35eecda4eb215c23060bb5179dcb8591d1502f0659442a7b4b7c8100"
       depends_on arch: :x86_64
     end
   end
@@ -70,6 +70,10 @@ class Vitab < Formula
 
     unpacked = shell_output("#{bin}/vitab #{testpath}/sample.tsv --unpack attributes:Name,gbkey --cut Name,gbkey --no-tui")
     assert_equal "Name\tgbkey\nTP53\tmRNA\nBRCA1\texon\n", unpacked
+
+    (testpath/"reads.txt").write "r1\t99\tchr1\t101\t60\t4M\t=\t151\t54\tACGT\tIIII\tNM:i:0\n"
+    sam_out = shell_output("#{bin}/vitab #{testpath}/reads.txt --filetype sam --cut QNAME,FLAG,MAPQ --no-tui")
+    assert_equal "QNAME\tFLAG\tMAPQ\nr1\t99\t60\n", sam_out
 
     before_path = testpath/"sample.tsv"
     after_path = testpath/"changed.tsv"
